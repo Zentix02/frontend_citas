@@ -1,0 +1,55 @@
+<div class="contenedor">
+    <h2>Bienvenido, {{ usuario?.nombre }} </h2>
+    <h3>Mis Citas</h3>
+
+    <table *ngIf="citas.length > 0" class="tabla-citas">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Motivo</th>
+                <th>Médico</th>
+                <th>Especialidad</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Registrado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let cita of citas; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ cita.motivo }}</td>
+
+                <!-- 🩺 Nombre del Médico -->
+                <td>
+                  {{ cita.medico?.usuario?.nombre }} {{ cita.medico?.usuario?.apellido }}
+                </td>
+
+                <!-- 🧬 Especialidad -->
+                <td>
+                  {{ cita.medico?.especialidad?.nombre }}
+                </td>
+
+                <!-- 📅 Fecha de la cita -->
+                <td>
+                  {{ cita.fecha | date:'short' }}
+                </td>
+
+                <!-- 🟢 Estado -->
+                <td>
+                    <span class="estado" [ngClass]="cita.estado">
+                        {{ cita.estado }}
+                    </span>
+                </td>
+
+                <!-- 🕒 Fecha de registro -->
+                <td>
+                  {{ cita.fechaCreacion | date:'short' }}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div *ngIf="citas.length === 0" class="mensaje-vacio">
+        No tienes citas registradas aún.
+    </div>
+</div>
